@@ -178,7 +178,11 @@ ALLOW_MISSING_DEPENDENCIES := true
 # Assert
 TARGET_OTA_ASSERT_DEVICE := Infinix-X6853
 
-# Brightness (/sys/class/leds/lcd-backlight/brightness max_brightness = 511)
+# Display (wm size 1080x2436, density 480; backlight max 511)
+TARGET_SCREEN_WIDTH := 1080
+TARGET_SCREEN_HEIGHT := 2436
+TARGET_SCREEN_DENSITY := 480
+TARGET_RECOVERY_DENSITY := 480
 TW_DEFAULT_BRIGHTNESS := 100
 TW_MAX_BRIGHTNESS := 511
 
@@ -190,9 +194,9 @@ TARGET_USE_CUSTOM_LUN_FILE_PATH := /config/usb_gadget/g1/functions/mass_storage.
 # Vibrator (/sys/class/leds/vibrator/brightness max_brightness = 255)
 TW_CUSTOM_VIBRATOR_PATH := /sys/class/leds/vibrator/brightness
 
-# Init
+# Init (must be += so debuggerd/strace above are not overwritten)
 TARGET_INIT_VENDOR_LIB := libinit_Infinix-X6853
-TARGET_RECOVERY_DEVICE_MODULES := libinit_Infinix-X6853
+TARGET_RECOVERY_DEVICE_MODULES += libinit_Infinix-X6853
 
 # Maintainer (optional)
 TW_MAINTAINER := Opek
